@@ -1,0 +1,74 @@
+-- Player reference
+local Player = game.Players.LocalPlayer
+local PlayerGui = Player:WaitForChild("PlayerGui")
+
+-- Create ScreenGui
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "MadeByLwgHub_NihonBug"
+ScreenGui.Parent = PlayerGui
+
+-- Main Frame
+local Frame = Instance.new("Frame")
+Frame.Size = UDim2.new(0, 300, 0, 150)
+Frame.Position = UDim2.new(0.5, -150, 0.5, -75)
+Frame.BackgroundColor3 = Color3.fromRGB(139, 0, 0) -- dark red
+Frame.BackgroundTransparency = 0.6 -- more invisible
+Frame.BorderSizePixel = 0
+Frame.Parent = ScreenGui
+Frame.ClipsDescendants = true
+
+-- Make Frame draggable
+Frame.Active = true
+Frame.Draggable = true
+
+-- Close Button
+local CloseButton = Instance.new("TextButton")
+CloseButton.Size = UDim2.new(0, 30, 0, 30)
+CloseButton.Position = UDim2.new(1, -35, 0, 5)
+CloseButton.BackgroundColor3 = Color3.fromRGB(200, 0, 0)
+CloseButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+CloseButton.Text = "X"
+CloseButton.Font = Enum.Font.Gotham
+CloseButton.TextScaled = true
+CloseButton.Parent = Frame
+CloseButton.MouseButton1Click:Connect(function()
+    ScreenGui:Destroy()
+end)
+
+-- Title
+local Title = Instance.new("TextLabel")
+Title.Text = "Made by LwgHub - Nihon Bug"
+Title.Size = UDim2.new(1, -20, 0, 50)
+Title.Position = UDim2.new(0, 10, 0, 10)
+Title.BackgroundTransparency = 1
+Title.TextColor3 = Color3.fromRGB(255, 255, 255)
+Title.Font = Enum.Font.Gotham
+Title.TextScaled = true
+Title.TextWrapped = true
+Title.Parent = Frame
+
+-- On/Off Button
+local ToggleButton = Instance.new("TextButton")
+ToggleButton.Size = UDim2.new(0, 120, 0, 50)
+ToggleButton.Position = UDim2.new(0.5, -60, 0.5, -25)
+ToggleButton.BackgroundColor3 = Color3.fromRGB(180, 0, 0)
+ToggleButton.BackgroundTransparency = 0.3 -- more invisible
+ToggleButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+ToggleButton.Text = "OFF"
+ToggleButton.Font = Enum.Font.Gotham
+ToggleButton.TextScaled = true
+ToggleButton.Parent = Frame
+
+-- Script toggle
+local ScriptActivated = false
+ToggleButton.MouseButton1Click:Connect(function()
+    ScriptActivated = not ScriptActivated
+    if ScriptActivated then
+        ToggleButton.Text = "ON"
+        -- Run your loadstring script
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/daobivo/Nihon-Lwg-Hub/refs/heads/main/Nihon-Bug-LwgnHub"))()
+    else
+        ToggleButton.Text = "OFF"
+        -- Optional: code to disable script if needed
+    end
+end)
